@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { getCarImage } from "@/lib/carImages";
 import { toast } from "sonner";
 import { Calendar, Car as CarIcon, LogOut } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -181,7 +182,7 @@ const Dashboard = () => {
                 <div className="flex items-center gap-6">
                   <div className="w-32 h-24 rounded-lg overflow-hidden flex-shrink-0">
                     <img
-                      src={booking.cars.image_url || "/placeholder.svg"}
+                      src={getCarImage(booking.cars)}
                       alt={booking.cars.name}
                       className="w-full h-full object-cover"
                     />
@@ -194,11 +195,10 @@ const Dashboard = () => {
                         <p className="text-sm text-muted-foreground">{booking.cars.category}</p>
                       </div>
                       <span
-                        className={`px-3 py-1 rounded-full text-sm font-medium ${
-                          booking.status === "confirmed"
-                            ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
-                            : "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400"
-                        }`}
+                        className={`px-3 py-1 rounded-full text-sm font-medium ${booking.status === "confirmed"
+                          ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
+                          : "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400"
+                          }`}
                       >
                         {booking.status}
                       </span>

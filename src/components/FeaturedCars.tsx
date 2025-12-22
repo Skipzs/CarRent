@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { getCarImage } from "@/lib/carImages";
 import { Users, Gauge, Fuel, Star, MapPin } from "lucide-react";
 
 interface Car {
@@ -80,7 +81,7 @@ const FeaturedCars = ({ searchLocation, pickupDate, returnDate }: FeaturedCarsPr
       </section>
     );
   }
-  
+
   return (
     <section id="featured-cars" className="py-20 bg-secondary/30">
       <div className="container px-4">
@@ -100,7 +101,7 @@ const FeaturedCars = ({ searchLocation, pickupDate, returnDate }: FeaturedCarsPr
             >
               <div className="relative overflow-hidden aspect-[4/3]">
                 <img
-                  src={car.image_url || "/placeholder.svg"}
+                  src={getCarImage(car)}
                   alt={car.name}
                   className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
                 />

@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { getCarImage } from "@/lib/carImages";
 import { toast } from "sonner";
 import { ArrowLeft, Users, Gauge, Fuel, Star, Calendar, MapPin } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -157,7 +158,7 @@ const CarDetails = () => {
           <div>
             <div className="aspect-[4/3] rounded-xl overflow-hidden mb-4">
               <img
-                src={car.image_url || "/placeholder.svg"}
+                src={getCarImage(car)}
                 alt={car.name}
                 className="w-full h-full object-cover"
               />
@@ -229,7 +230,7 @@ const CarDetails = () => {
                         car.price_per_day *
                         Math.ceil(
                           (new Date(returnDate).getTime() - new Date(pickupDate).getTime()) /
-                            (1000 * 60 * 60 * 24)
+                          (1000 * 60 * 60 * 24)
                         )
                       ).toFixed(2)}
                     </p>
